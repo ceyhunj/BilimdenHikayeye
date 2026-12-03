@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilimden Hikâyeye · 6 haftalık bilim iletişimi programı</title>
+<meta name="description" content="Yeni medyaya ayak uydurmak isteyen bilim insanları için 6 haftalık bilim iletişimi programı. Bir araştırmayı güvenilir bir içerik setine dönüştür, bilim iletişiminde hangi iş kolunda ilerleyeceğini netleştir.">
+<meta name="theme-color" content="#12151b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Bilimden Hikâyeye · 6 haftalık bilim iletişimi programı">
+<meta property="og:description" content="Bir hafta bilim iletişimi, bir hafta yapay zekâ. 6 haftada bir araştırmadan paylaşmaya hazır bir içerik seti.">
+<meta property="og:image" content="https://www.bilimdenhikayeye.com/og-image.png">
+<meta property="og:url" content="https://www.bilimdenhikayeye.com/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f4f2ec; --plate: #ffffff; --ink: #12151b; --ink-2: #3a414d; --muted: #5d6573; --rule: #dcd8cf;
+  --a: #00875a; --c: #6a3fb5; --y: #ffc400; --y-ink: #12151b; --on: #ffffff;
+  --map-bg: #f3eee4; --map-tile: #e6dfd1;
+  --f-sign: "Overpass", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-read: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1116; --plate: #161b22; --ink: #eef0f3; --ink-2: #c9ced6; --muted: #98a1ad; --rule: #2a313b;
+    --a: #2dbd85; --c: #a283f0; --on: #0e1116; --map-bg: #1b2029; --map-tile: #242a35;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1116; --plate: #161b22; --ink: #eef0f3; --ink-2: #c9ced6; --muted: #98a1ad; --rule: #2a313b;
+  --a: #2dbd85; --c: #a283f0; --on: #0e1116; --map-bg: #1b2029; --map-tile: #242a35;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-read); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+::selection { background: var(--y); color: var(--y-ink); }
+:focus-visible { outline: 3px solid var(--y); outline-offset: 2px; border-radius: 4px; }
+p { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--f-sign); margin: 0; text-wrap: balance; }
+a { color: inherit; }
+.gut { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.in { max-width: 1180px; margin: 0 auto; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px) saturate(1.4); border-bottom: 1px solid var(--rule); }
+.bar .in { display: flex; align-items: center; gap: 12px; padding-block: 11px; }
+.mark { display: inline-flex; gap: 3px; }
+.mark i { width: 5px; height: 20px; border-radius: 3px; display: block; }
+.brand { font-family: var(--f-sign); font-weight: 900; font-size: 16px; }
+.bar nav { margin-left: auto; display: flex; align-items: center; gap: 18px; font-family: var(--f-sign); font-weight: 700; font-size: 14.5px; }
+.bar nav a { text-decoration: none; color: var(--muted); }
+.bar nav a:hover { color: var(--ink); }
+.cta { font-family: var(--f-sign); font-weight: 800; font-size: 15px; background: var(--y); color: var(--y-ink); border: 0; border-radius: 10px; padding: 11px 18px 9px; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.cta:hover { background: #ffd84d; }
+.cta.sm { padding: 8px 14px 6px; font-size: 14px; }
+.cta.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.cta.ghost:hover { background: var(--ink); color: var(--bg); }
+
+/* Hero */
+.hero { padding-block: clamp(40px, 7vw, 84px) 28px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: end; }
+.kicker { font-family: var(--f-sign); font-weight: 800; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.hero h1 { font-weight: 900; font-size: clamp(52px, 9vw, 112px); line-height: .86; letter-spacing: -0.045em; }
+.hero h1 span { display: block; }
+.hero h1 span + span { padding-left: .45em; }
+.promise { margin-top: 24px; font-size: clamp(19px, 2.1vw, 23px); line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
+.hero-ctas { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--ink); color: var(--bg); border-radius: 18px; overflow: hidden; }
+.fact { padding: 20px 18px 18px; }
+.fact + .fact { border-left: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); }
+.fact b { display: block; font-family: var(--f-sign); font-weight: 900; font-size: clamp(36px, 4.6vw, 52px); line-height: 1; color: var(--y); padding-top: 4px; }
+.fact span { display: block; margin-top: 6px; font-family: var(--f-sign); font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+.duo { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); }
+.duo div { padding: 14px 18px; display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.35; }
+.duo div + div { border-left: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
+/* Harita */
+.mapcard { background: var(--plate); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; }
+.mapscroll { overflow-x: auto; }
+svg.map { display: block; width: 100%; min-width: 900px; height: auto; }
+.map .mbg { fill: var(--map-bg); }
+.map .mtile { fill: none; stroke: var(--map-tile); stroke-width: 1.4; }
+.map .case { fill: none; stroke: var(--map-bg); stroke-width: 20; stroke-linecap: round; }
+.map .seg { fill: none; stroke-width: 11; stroke-linecap: round; }
+.map .stn { cursor: pointer; }
+.map .stn circle.r { fill: #fff; stroke-width: 6; transition: r .15s; }
+.map .stn:hover circle.r, .map .stn:focus-visible circle.r { r: 25; }
+.map .stn:focus { outline: none; }
+.map .stn text.n { font-family: var(--f-sign); font-weight: 900; font-size: 19px; fill: #12151b; }
+.map .lw { font-family: var(--f-sign); font-weight: 700; font-size: 13px; fill: var(--muted); }
+.map .lt { font-family: var(--f-sign); font-weight: 900; font-size: 17px; fill: var(--ink); }
+.map .lk { font-family: var(--f-sign); font-weight: 800; font-size: 13.5px; }
+.map .term { fill: var(--ink); }
+.map .bld { cursor: pointer; }
+.map .bld .lift { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.map .bld:hover .lift { transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .map .bld .lift { transition: none; } }
+.map-legend { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 14px 18px; border-top: 1px solid var(--rule); font-family: var(--f-sign); font-weight: 700; font-size: 14.5px; }
+.map-legend span { display: inline-flex; align-items: center; gap: 9px; }
+.map-legend i { width: 30px; height: 8px; border-radius: 4px; display: block; }
+.map-legend .hint { margin-left: auto; color: var(--muted); font-weight: 600; }
+
+/* Bölüm başlığı */
+.sec { padding-block: clamp(56px, 8vw, 96px) 0; }
+.sec-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: end; margin-bottom: 28px; }
+.sec-h h2 { font-weight: 900; font-size: clamp(34px, 5vw, 56px); letter-spacing: -0.035em; line-height: .98; }
+.sec-h p { color: var(--ink-2); font-size: 18px; max-width: 46ch; }
+
+/* Kimler için */
+.pax { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.px { background: var(--plate); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.px svg { width: 52px; height: 52px; }
+.px h3 { font-size: 19px; font-weight: 800; line-height: 1.2; }
+.px p { color: var(--muted); font-size: 15.5px; }
+
+/* Program */
+.weeks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.wk { --k: var(--a); background: var(--plate); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 230px minmax(0, 1fr); scroll-margin-top: 84px; }
+.wk.c { --k: var(--c); }
+.wk-art { background: color-mix(in srgb, var(--k) 10%, var(--plate)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; gap: 6px; border-right: 1px solid var(--rule); position: relative; }
+.wk-art svg { width: 100%; max-width: 180px; height: auto; }
+.wk-no { position: absolute; top: 14px; left: 14px; font-family: var(--f-sign); font-weight: 900; font-size: 14px; background: var(--k); color: var(--on); border-radius: 8px; padding: 5px 10px 3px; }
+.wk-body { padding: 24px 26px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.who { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-sign); font-weight: 800; font-size: 14px; color: var(--k); }
+.who .dot { background: var(--k); }
+.wk h3 { font-weight: 900; font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -0.025em; line-height: 1.08; }
+.wk .pr { font-size: 18px; color: var(--ink-2); max-width: 58ch; }
+.wk-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 22px; }
+.lbl { font-family: var(--f-sign); font-weight: 800; font-size: 13px; color: var(--muted); margin-bottom: 6px; display: block; }
+.learn { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.learn li { position: relative; padding-left: 22px; font-size: 16px; }
+.learn li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--k); }
+.out { background: color-mix(in srgb, var(--y) 16%, var(--plate)); border-radius: 12px; padding: 12px 14px; }
+.out p { font-family: var(--f-sign); font-weight: 800; font-size: 17px; line-height: 1.3; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tools span { font-family: var(--f-sign); font-weight: 700; font-size: 13px; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 11px 2px; }
+.tools span.none { border-style: dashed; color: var(--muted); }
+
+/* Portföy */
+.port { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pf { background: var(--plate); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+.pf .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: var(--f-sign); font-weight: 900; font-size: 18px; color: var(--on); padding-top: 3px; }
+.pf h3 { font-size: 17px; font-weight: 800; line-height: 1.25; }
+.pf p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.final { margin-top: 14px; background: var(--ink); color: var(--bg); border-radius: 18px; padding: 22px 24px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.final b { font-family: var(--f-sign); font-weight: 900; font-size: 15px; background: var(--y); color: var(--y-ink); border-radius: 8px; padding: 7px 12px 5px; }
+.final p { font-size: 17.5px; }
+
+/* Araçlar */
+.toolgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tl { --k: var(--a); background: var(--plate); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; border-top: 5px solid var(--k); display: flex; flex-direction: column; gap: 6px; }
+.tl.c { --k: var(--c); }
+.tl h3 { font-size: 19px; font-weight: 900; }
+.tl h3 a { text-decoration: none; }
+.tl h3 a:hover { text-decoration: underline; }
+.tl p { color: var(--ink-2); font-size: 15.5px; }
+.tl small { font-family: var(--f-sign); font-weight: 700; color: var(--muted); font-size: 12.5px; }
+.toolnote { margin-top: 14px; color: var(--muted); font-size: 15px; }
+
+/* Eğitmenler */
+.duo-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tc { --k: var(--a); background: var(--plate); border: 1px solid var(--rule); border-radius: 20px; padding: 24px; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; }
+.tc.c { --k: var(--c); }
+.av { width: 72px; height: 72px; border-radius: 20px; background: var(--k); color: var(--on); display: grid; place-items: center; font-family: var(--f-sign); font-weight: 900; font-size: 34px; padding-top: 5px; }
+.tc h3 { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
+.tc .role { font-family: var(--f-sign); font-weight: 800; font-size: 14px; color: var(--k); }
+.tc p.t { margin-top: 10px; color: var(--ink-2); }
+.tc .wks { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+.tc .wks a { font-family: var(--f-sign); font-weight: 800; font-size: 13px; text-decoration: none; background: color-mix(in srgb, var(--k) 14%, var(--plate)); border-radius: 8px; padding: 5px 10px 3px; }
+
+/* Neden güvenilir */
+.trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tr { padding: 18px 0 0; border-top: 3px solid var(--ink); }
+.tr h3 { font-size: 18px; font-weight: 800; line-height: 1.25; }
+.tr p { color: var(--ink-2); font-size: 15.5px; margin-top: 6px; }
+
+/* SSS */
+.faq { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { list-style: none; cursor: pointer; padding: 18px 0; font-family: var(--f-sign); font-weight: 800; font-size: 18.5px; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-weight: 900; font-size: 22px; line-height: 1; color: var(--muted); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 0 18px; color: var(--ink-2); max-width: 70ch; }
+
+/* Kayıt */
+.join { margin-top: clamp(56px, 8vw, 96px); background: var(--ink); color: var(--bg); border-radius: 24px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 24px; align-items: center; scroll-margin-top: 84px; }
+.join h2 { font-weight: 900; font-size: clamp(32px, 4.6vw, 54px); letter-spacing: -0.035em; line-height: 1; }
+.join p { margin-top: 12px; font-size: 18px; opacity: .88; max-width: 48ch; }
+.join .cta { font-size: 17px; padding: 15px 24px 13px; }
+.join .soon { font-family: var(--f-sign); font-weight: 800; font-size: 15px; background: color-mix(in srgb, var(--bg) 12%, transparent); padding: 12px 18px 10px; border-radius: 10px; }
+
+
+/* İş kolları */
+.islist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.is { --ic: var(--a); background: var(--plate); border: 1px solid var(--rule); border-left: 6px solid var(--ic); border-radius: 16px; overflow: hidden; }
+.is summary { list-style: none; cursor: pointer; padding: 16px 18px; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.is summary::-webkit-details-marker { display: none; }
+.is summary::after { content: "+"; font-family: var(--f-sign); font-weight: 900; font-size: 24px; color: var(--muted); }
+.is[open] summary::after { content: "−"; }
+.is-n { width: 40px; height: 40px; border-radius: 12px; background: var(--ic); color: #fff; display: grid; place-items: center; font-family: var(--f-sign); font-weight: 900; font-size: 18px; padding-top: 3px; }
+.is-t b { display: block; font-family: var(--f-sign); font-weight: 900; font-size: 19px; line-height: 1.2; }
+.is-t small { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
+.is-body { padding: 0 18px 18px 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.is .learn li::before { background: var(--ic); }
+.is-side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: color-mix(in srgb, var(--ic) 7%, var(--plate)); border-radius: 12px; padding: 12px 14px; }
+.is-side p { font-size: 15.5px; }
+.golink { display: inline-block; margin-top: 12px; font-family: var(--f-sign); font-weight: 800; font-size: 14.5px; color: var(--k); text-underline-offset: 3px; }
+@media (max-width: 960px) { .islist { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .is-body { padding-left: 18px; } .is-side { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* Teklif */
+.ease { margin-top: 12px; font-family: var(--f-sign); font-weight: 700; font-size: 14.5px; color: var(--muted); }
+.pp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pp li { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.1fr); align-items: center; gap: 14px; background: var(--plate); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 20px; }
+.pp li.hl { background: color-mix(in srgb, var(--y) 16%, var(--plate)); border: 2px solid var(--y); }
+.pp li.hl .pp-q { font-weight: 600; color: var(--ink); font-size: 19.5px; }
+.pp li.hl .pp-a p { font-size: 18.5px; }
+.pp-q { font-size: 18px; font-style: italic; color: var(--ink-2); }
+.pp-arrow { height: 4px; background: var(--y); border-radius: 2px; position: relative; }
+.pp-arrow::after { content: ""; position: absolute; right: -2px; top: -6px; border-left: 11px solid var(--y); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.pp-a p { font-family: var(--f-sign); font-weight: 800; font-size: 17px; line-height: 1.3; }
+.pp-a span { display: inline-block; margin-top: 6px; font-family: var(--f-sign); font-weight: 800; font-size: 12.5px; background: color-mix(in srgb, var(--y) 25%, var(--plate)); border-radius: 6px; padding: 3px 8px 1px; }
+.stack { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.st { background: var(--plate); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; align-items: start; }
+.st.bonus { border: 2px dashed color-mix(in srgb, var(--y) 70%, var(--rule)); }
+.ck { width: 30px; height: 30px; border-radius: 50%; background: var(--a); position: relative; }
+.st.bonus .ck { background: var(--y); }
+.ck::after { content: ""; position: absolute; left: 10px; top: 7px; width: 7px; height: 12px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.st.bonus .ck::after { border-color: #12151b; }
+.st h3 { font-size: 19px; font-weight: 900; line-height: 1.25; }
+.st h3 em { font-style: normal; font-size: 12px; background: var(--y); color: var(--y-ink); border-radius: 6px; padding: 3px 7px 1px; vertical-align: 3px; margin-left: 4px; }
+.st p { color: var(--ink-2); font-size: 15.5px; margin-top: 3px; }
+.guar { margin-top: 14px; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; align-items: center; background: var(--plate); border: 2px solid var(--ink); border-radius: 18px; padding: 20px 22px; }
+.guar[hidden] { display: none; }
+.guar svg { width: 56px; height: 56px; }
+.guar h3 { font-size: 22px; font-weight: 900; }
+.guar p { font-size: 17px; color: var(--ink-2); margin-top: 2px; }
+.join .price { margin-top: 0; font-family: var(--f-sign); font-weight: 900; font-size: 34px; line-height: 1; margin-bottom: 8px; }
+.join .price s { font-size: 20px; opacity: .55; margin-right: 6px; }
+.join .stu { margin-top: 0; font-family: var(--f-sign); font-weight: 700; font-size: 16px; opacity: .9; margin-bottom: 14px; }
+.join .stu b { color: var(--y); }
+.join .scarce { margin-top: 0; font-family: var(--f-sign); font-weight: 800; font-size: 15px; color: var(--y); margin-bottom: 14px; }
+#join-act { display: flex; flex-direction: column; align-items: flex-start; }
+@media (max-width: 960px) { .pp li { grid-template-columns: minmax(0, 1fr); gap: 8px; } .pp-arrow { width: 44px; } .stack { grid-template-columns: minmax(0, 1fr); } }
+
+.also { margin-top: 14px; background: var(--plate); border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px; }
+.also h3 { font-size: 19px; font-weight: 900; margin-bottom: 12px; }
+.also-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.also-list span { font-family: var(--f-sign); font-weight: 700; font-size: 14.5px; border: 1.5px solid var(--rule); border-radius: 999px; padding: 6px 13px 4px; }
+footer { padding-block: 40px 56px; color: var(--muted); font-size: 14.5px; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .sec-h { grid-template-columns: minmax(0, 1fr); }
+  .wk { grid-template-columns: minmax(0, 1fr); }
+  .wk-art { border-right: 0; border-bottom: 1px solid var(--rule); flex-direction: row; justify-content: flex-start; padding: 14px 18px 14px 18px; }
+  .wk-art svg { max-width: 100px; margin-left: auto; }
+  .wk-no { position: static; }
+  .wk-grid { grid-template-columns: minmax(0, 1fr); }
+  .port, .toolgrid { grid-template-columns: 1fr 1fr; }
+  .trust { grid-template-columns: 1fr 1fr; }
+  .duo-cards { grid-template-columns: minmax(0, 1fr); }
+  .join { grid-template-columns: minmax(0, 1fr); }
+  .bar nav a { display: none; }
+}
+@media (max-width: 620px) {
+  .pax, .port, .toolgrid, .trust { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .duo div + div { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); }
+  .tc { grid-template-columns: minmax(0, 1fr); }
+  .final { grid-template-columns: minmax(0, 1fr); }
+  .map-legend .hint { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="bar gut">
+  <div class="in">
+    <span class="mark" aria-hidden="true"><i style="background:var(--a)"></i><i style="background:var(--c)"></i><i style="background:var(--y)"></i></span>
+    <span class="brand">Bilimden Hikâyeye</span>
+    <nav aria-label="Sayfa">
+      <a href="#program">Program</a>
+      <a href="#neler">Neler alıyorsun</a>
+      <a href="#is-kollari">İş kolları</a>
+      <a href="#egitmenler">Eğitmenler</a>
+      <a href="#sss">Sorular</a>
+      <a class="cta sm" href="#kayit">Ön kayıt</a>
+    </nav>
+  </div>
+</div>
+
+<header class="gut">
+  <div class="in hero">
+    <div>
+      <p class="kicker">Yeni medyaya ayak uydurmak isteyen bilim insanları için 6 haftalık bilim iletişimi programı</p>
+      <h1><span>Bilimden</span><span>Hikâyeye</span></h1>
+      <p class="promise">6 haftada bir araştırmayı güvenilir bir içerik setine dönüştür ve bilim iletişiminde hangi iş kolunda ilerleyeceğini netleştir.</p>
+      <p class="ease">19 Aralık’ta başlıyor · Her cumartesi 12.00–13.30 · Online · Teknik bilgi gerekmez</p>
+      <div class="hero-ctas">
+        <a class="cta" href="#kayit">Ön kayıt bırak</a>
+        <a class="cta ghost" href="#program">Programı gör</a>
+      </div>
+    </div>
+    <div class="facts" aria-label="Kısaca">
+      <div class="fact"><b>6</b><span>hafta</span></div>
+      <div class="fact"><b>6</b><span>canlı ders</span></div>
+      <div class="fact"><b>1</b><span>portföy</span></div>
+      <div class="duo">
+        <div><span class="dot" style="background:var(--a)"></span><span><b>Ayça</b> · bilim iletişimi haftaları</span></div>
+        <div><span class="dot" style="background:var(--c)"></span><span><b>Ceyhun</b> · yapay zekâ haftaları</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="gut" aria-label="Yol haritası">
+  <div class="in">
+    <div class="mapcard">
+      <div class="mapscroll"><svg class="map" id="map" viewBox="0 90 1600 330" role="img" aria-label="6 haftalık yol haritası. Haftalar sırayla Ayça ve Ceyhun tarafından anlatılır."></svg></div>
+      <div class="map-legend">
+        <span><i style="background:var(--a)"></i>Ayça · Bilim iletişimi</span>
+        <span><i style="background:var(--c)"></i>Ceyhun · Yapay zekâ</span>
+        <span class="hint">Bir haftaya tıkla, detayına git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gut sec" id="kimler">
+  <div class="in">
+    <div class="sec-h"><h2>Kimler için?</h2><p>Bilimi anlatmak isteyen ama doğruluktan ödün vermek istemeyen herkes için. Teknik bilgi gerekmez.</p></div>
+    <div class="pax">
+      <div class="px">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="3" y="3" width="50" height="50" rx="14" fill="#ffe7a3" stroke="#23262d" stroke-width="2.4"/><path d="M10 24 L28 15 L46 24 L28 33 Z" fill="#3c5fd6" stroke="#23262d" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 28 V37 C17 41 39 41 39 37 V28" fill="#5f7fe6" stroke="#23262d" stroke-width="2.4" stroke-linejoin="round"/><path d="M44 25 V35" stroke="#23262d" stroke-width="2.4" stroke-linecap="round"/><circle cx="44" cy="37" r="2.6" fill="#ffc400" stroke="#23262d" stroke-width="2"/></svg>
+        <h3>Tüm bilim öğrencileri</h3><p>Lisans ya da lisansüstü; çalıştığı konuyu alan dışındaki insanlara anlatmak isteyenler.</p>
+      </div>
+      <div class="px">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="3" y="3" width="50" height="50" rx="14" fill="#c9f0dc" stroke="#23262d" stroke-width="2.4"/><rect x="14" y="14" width="28" height="28" rx="8" fill="#ffffff" stroke="#23262d" stroke-width="2.4"/><path d="M28 20 V36 M20 28 H36" stroke="#00875a" stroke-width="5" stroke-linecap="round"/></svg>
+        <h3>Sağlık profesyonelleri</h3><p>Araştırmaları danışanlarına, meslektaşlarına ve takipçilerine doğru aktarmak isteyenler.</p>
+      </div>
+      <div class="px">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="3" y="3" width="50" height="50" rx="14" fill="#e9defc" stroke="#23262d" stroke-width="2.4"/><rect x="17" y="9" width="22" height="38" rx="5" fill="#2b2f36" stroke="#23262d" stroke-width="2.4"/><rect x="20" y="14" width="16" height="27" rx="2" fill="#6a3fb5"/><path d="M25 22 L32 27.5 L25 33 Z" fill="#ffffff"/><circle cx="43" cy="14" r="6" fill="#ff5f9c" stroke="#23262d" stroke-width="2"/></svg>
+        <h3>Bilim içeriği üretenler</h3><p>Güvenilirliği koruyarak daha etkili yazı, görsel ve video üretmek isteyenler.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gut sec" id="engeller">
+  <div class="in">
+    <div class="sec-h"><h2>Bunlardan biri tanıdık mı?</h2><p>Bilimi anlatmak isteyen çoğu kişi aynı yerlerde takılıyor. Programın her haftası bu engellerden birini ortadan kaldırmak için tasarlandı.</p></div>
+    <ol class="pp" id="pp"></ol>
+  </div>
+</section>
+
+<section class="gut sec" id="program">
+  <div class="in">
+    <div class="sec-h"><h2>Program</h2><p>Her hafta bir canlı ders ve tek bir somut çıktı. Bir hafta “ne ve neden”, ertesi hafta “hangi araçla, nasıl”.</p></div>
+    <ol class="weeks" id="weeks"></ol>
+  </div>
+</section>
+
+<section class="gut sec" id="is-kollari">
+  <div class="in">
+    <div class="sec-h"><h2>Bilim iletişimi hangi işlere dönüşür?</h2><p>İlk derste yedi iş kolunu tek tek açıyoruz. Beşinci derste sana en yakın olanı seçip nasıl başlayacağını planlıyorsun.</p></div>
+    <div class="islist" id="islist"></div>
+  </div>
+</section>
+
+<section class="gut sec" id="portfoy">
+  <div class="in">
+    <div class="sec-h"><h2>6 hafta sonunda elinde</h2><p>Her ders bir parça üretir. Sonunda tek bir araştırmadan çıkmış, paylaşmaya hazır bir içerik setin olur.</p></div>
+    <div class="port" id="port"></div>
+    <div class="also"><h3>Bu beceriler başka yerlerde de işine yarar</h3><div class="also-list"><span>Tez ve makale sunumları</span><span>Kongre ve konferans konuşmaları</span><span>Danışan ve hasta bilgilendirme</span><span>Proje başvurularında yaygınlaştırma bölümü</span><span>Kurum içi eğitim ve sunumlar</span><span>Sosyal medya ve kişisel marka</span></div></div>
+  </div>
+</section>
+
+<section class="gut sec" id="neler">
+  <div class="in">
+    <div class="sec-h"><h2>Neler alıyorsun?</h2><p>Altı canlı dersin yanında, kurs bittikten sonra da kullanmaya devam edeceğin hazır bir araç seti.</p></div>
+    <div class="stack" id="stack"></div>
+    <div class="guar" id="guar" hidden></div>
+  </div>
+</section>
+
+<section class="gut sec" id="egitmenler">
+  <div class="in">
+    <div class="sec-h"><h2>Eğitmenler</h2><p>İki eğitmen, haftalara bölünmüş iki uzmanlık. Her hafta bir önceki haftanın üzerine kurulur.</p></div>
+    <div class="duo-cards">
+      <div class="tc">
+        <span class="av">A</span>
+        <div>
+          <h3>Ayça</h3>
+          <p class="role">Bilim iletişimcisi</p>
+          <p class="t">Bilim iletişiminin nasıl yapıldığını, hangi iş kollarına dönüştüğünü, bir araştırmanın nasıl okunup hikâyeye dönüşeceğini ve kendi iş kolunu nasıl kuracağını anlatıyor.</p>
+          <div class="wks"><a href="#hafta-1">Hafta 1</a><a href="#hafta-3">Hafta 3</a><a href="#hafta-5">Hafta 5</a></div>
+        </div>
+      </div>
+      <div class="tc c">
+        <span class="av">C</span>
+        <div>
+          <h3>Ceyhun</h3>
+          <p class="role">Dijital Product Manager · yapay zekâ ve dijital içerik</p>
+          <p class="t">Aynı işin yapay zekâ tarafını anlatıyor: hangi araç, hangi prompt, nasıl doğrulanır. Her haftayı canlı demo ile işliyor.</p>
+          <div class="wks"><a href="#hafta-2">Hafta 2</a><a href="#hafta-4">Hafta 4</a><a href="#hafta-6">Hafta 6</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gut sec" id="guven">
+  <div class="in">
+    <div class="sec-h"><h2>Neden güvenilir?</h2><p>Yapay zekâ hız kazandırır ama son sözü söylemez. Eğitimin her haftası bu dört kurala dayanır.</p></div>
+    <div class="trust">
+      <div class="tr"><h3>Kaynağa döneriz</h3><p>Yapay zekânın verdiği her atıf ve sayı birincil kaynakta kontrol edilir.</p></div>
+      <div class="tr"><h3>Kanıt düzeyini söyleriz</h3><p>Tek bir çalışma kesin sonuç değildir; çalışmanın türü açıkça belirtilir.</p></div>
+      <div class="tr"><h3>Ne söylemediğini de anlatırız</h3><p>Sınırlılıklar, örneklem ve nedensellik sorusu hikâyenin parçasıdır.</p></div>
+      <div class="tr"><h3>Sağlıkta vaat vermeyiz</h3><p>“Kanıtlanmış”, “mucize” ve tedavi vaadi içeren dil kullanılmaz.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gut sec" id="sss">
+  <div class="in">
+    <div class="sec-h"><h2>Sık sorulanlar</h2><p></p></div>
+    <div class="faq">
+      <details><summary>Dersler ne zaman?</summary><p>19 Aralık 2026’dan 23 Ocak 2027’ye kadar her cumartesi 12.00–13.30 arasında, online ve canlı. Toplam 6 ders.</p></details>
+      <details><summary>Öğrenci indirimi var mı?</summary><p>Evet. Ücret 4.000 TL, öğrenciler için 3.000 TL. Öğrenci ücretinden yararlanmak için kayıt olurken üniversitenin verdiği öğrenci e-posta adresini kullanman yeterli.</p></details>
+      <details><summary>Teknik bilgi ya da kodlama gerekiyor mu?</summary><p>Hayır. Kullandığımız araçların hepsi tarayıcıda çalışır. Bir hesap açıp yazmayı bilmen yeterli.</p></details>
+      <details><summary>Araçlar için ücret ödemem gerekiyor mu?</summary><p>Hayır. Derste kullandığımız araçların hepsine ücretsiz planla başlanabilir. Ücretli bir plana geçmek tamamen senin tercihin.</p></details>
+      <details><summary>Hangi alanlardan katılabilirim?</summary><p>Sağlık, yaşam bilimleri, psikoloji, beslenme, spor bilimleri ya da araştırmaya dayalı herhangi bir alan. Final projesinin konusunu sen seçiyorsun: kendi alanından, merak ettiğin herhangi bir araştırma.</p></details>
+      <details><summary>Yapay zekâ benim yerime mi yazacak?</summary><p>Hayır. Yapay zekâyı taslak, özet ve plan için kullanıyoruz. Hikâyeyi kuran, doğruluğunu kontrol eden ve son kararı veren sensin. Bunu nasıl yapacağını adım adım öğreniyorsun.</p></details>
+      <details><summary>Sadece bilim içeriği üretmek için mi?</summary><p>Hayır. Bir araştırmayı doğru okumak, sade anlatmak, görselleştirmek ve yapay zekâyı doğrulayarak kullanmak; tez sunumundan kongre konuşmasına, danışan bilgilendirmeden proje başvurusuna kadar pek çok yerde işine yarar.</p></details>
+      <details><summary>Bu eğitim bana iş kazandırır mı?</summary><p>İş garantisi vermiyoruz. İlk derste bilim iletişiminin açtığı yedi iş kolunu, beşinci derste de seçtiğin iş kolunda nasıl başlayacağını konuşuyoruz. Kurs sonunda bu yolda kullanabileceğin bir portföyün oluyor.</p></details>
+      <details><summary>Neden iki eğitmen?</summary><p>Çünkü iki ayrı beceri gerekiyor: bilimi doğru ve etkili anlatmak, bir de bunu araçlarla hızlı üretmek. Haftalar bu yüzden sırayla ilerliyor; her yapay zekâ haftası bir önceki bilim iletişimi haftasının üzerine kurulur.</p></details>
+    </div>
+
+    <div class="join" id="kayit">
+      <div>
+        <h2>Yeni dönem için yerini ayırt</h2>
+        <p>19 Aralık 2026 – 23 Ocak 2027 · 6 cumartesi, 12.00–13.30 · Online canlı ders</p>
+      </div>
+      <div id="join-act"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="gut"><div class="in"><p>Bilimden Hikâyeye · Araştırma, yapay zekâ ve bilim iletişimi eğitimi</p></div></footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Ön kayıt bağlantısı: form, WhatsApp ya da DM linki buraya */
+  var KAYIT_URL = 'https://luma.com/hfk4r25l';
+
+
+  /* ===== Teklif ayarları: karar verilince doldurun, boşken sayfada görünmez ===== */
+  var TEKLIF = {
+    fiyat: '4.000 TL',
+    ogrenciFiyat: '3.000 TL', /* üniversite öğrenci e-postasıyla kayıt */
+    eskiFiyat: '',    /* yalnızca gerçekten uygulanmış bir fiyat varsa */
+    kontenjan: '',    /* örn. '12' */
+    sonTarih: '',     /* örn. '30 Kasım' (erken kayıt ya da kayıt son günü) */
+    garanti: ''       /* garanti metni; panelde seçenekler var */
+  };
+
+  var PP = [
+    ['Bilim iletişiminin bir işe ya da gelire nasıl dönüşeceğini bilmiyorum.', 'Yedi iş kolu ve seçtiğin iş kolu için somut başlangıç planı.', '1 ve 5', 1],
+    ['İçerik üretmek istiyorum ama çekiniyorum.', 'Küçük adımlarla başlayan, kamera karşısına geçmeden de üretilebilen formatlar.', '3 ve 4'],
+    ['Makale okumak zor geliyor, nereden başlayacağımı bilmiyorum.', 'Bir araştırmanın neyi söyleyip neyi söylemediğini hızla ayırt etmek.', '1 ve 3'],
+    ['Herkes yapay zekâyla içerik üretiyor ama verdiği bilgiye güvenemiyorum.', 'Yalnızca makaleye dayanan çalışma ve adım adım doğrulama.', '2'],
+    ['Yapay zekâyla yazdıklarım yapay zekâ kokuyor.', 'Kendi sesinle yazmak ve etkili hikâye anlatımı.', '3 ve 6'],
+    ['Yazdıklarım ya çok teknik ya da çok sıkıcı oluyor.', 'Bulguyu doğruluğunu bozmadan ilgi çekici bir hikâyeye dönüştürmek.', '3'],
+    ['Anlattıklarımı dinletemem diye endişeliyim.', 'İlk cümlede dikkat çeken anlatım ve kısa video formatı.', '3 ve 4'],
+    ['Tasarım ve video bilmiyorum.', 'Hazır şablonlarla görsel özet ve kısa video.', '4'],
+    ['Yanlış bilgi verip itibarımı zedelemekten korkuyorum.', 'Yayın öncesi kontrol listesi ve yapay zekâyı “karşı hakem” olarak kullanma.', '3 ve 6'],
+    ['Her seferinde aynı işleri yapıp vakit kaybetmek istemiyorum.', 'Kendi üslubunla çalışan kişisel asistan ve hazır prompt kütüphanesi.', '6']
+  ];
+
+  var STACK = [
+    { t: '6 canlı ders', d: 'Bir hafta bilim iletişimi, bir hafta yapay zekâ. Her derste canlı uygulama.', b: 0 },
+    { t: 'Haftalık uygulama ödevleri', d: 'Her hafta tek bir çıktı; derste örnek ödevler üzerinden geri bildirim.', b: 0 },
+    { t: 'Final sunumu', d: 'Kendi seçtiğin araştırmayla ürettiğin tüm seti son derste sunuyorsun.', b: 0 },
+    { t: 'Hazır Prompt Kütüphanesi', d: 'Kurstaki bütün prompt’lar, kendi alanına uyarlanabilir halde.', b: 1 },
+    { t: 'Bilim İletişimi Şablon Seti', d: 'Analiz tablosu, kariyer haritası, görsel özet ve video senaryosu şablonları.', b: 1 },
+    { t: 'Yayın Öncesi Kontrol Listesi', d: 'Her içerikten önce birkaç dakikada doldurabileceğin liste.', b: 1 },
+    { t: 'İş Kolu Başlangıç Rehberi', d: 'Yedi iş kolunda ilk adımlar ve gelirin nereden geldiği.', b: 1 }
+  ];
+
+  var A = 'var(--a)', C = 'var(--c)';
+  var HEXA = '#00875a', HEXC = '#6a3fb5';
+
+  var WEEKS = [
+    { n: 1, tarih: '19 Aralık', k: 'a', kisa: 'İletişim ve iş kolları', ad: 'Bilim iletişimi nasıl yapılır, hangi işlere dönüşür?', sym: 'book', wall: '#f4ecda', link: '#is-kollari',
+      pr: 'Bilim iletişiminin temel ilkelerini öğren ve bu becerinin açtığı yedi iş kolunu yakından tanı.',
+      learn: ['Bilim iletişimi nasıl yapılır: amaç, kitle, temel ilkeler', 'Bir araştırmayı doğru okumanın temelleri', 'Yedi iş kolu ve her birinde nasıl başlanır'],
+      out: 'Sana en yakın iki iş kolunu gösteren kariyer haritan' },
+    { n: 2, tarih: '26 Aralık', k: 'c', kisa: 'Yapay zekâ ile araştırma', ad: 'Yapay zekâ ile araştırma: hızlı ama doğru', sym: 'mag', wall: '#e8e0f7',
+      pr: 'Yapay zekâyla makaleyi okumayı ve özetlemeyi, uydurduğu yerleri yakalamayı öğren.',
+      learn: ['Yapay zekâya doğru soruyu sormak', 'Yalnızca makaleye dayanarak cevap almak', 'Uydurma atıf ve yanlış sayıyı yakalamak'],
+      out: 'Kaynak gösterilmiş, doğrulanmış makale özeti' },
+    { n: 3, tarih: '2 Ocak', k: 'a', kisa: 'Oku ve hikâyeleştir', ad: 'Araştırmayı oku, hikâyeye dönüştür', sym: 'pen', wall: '#d9f1e6',
+      pr: 'Bir makalenin ne söylediğini ve ne söylemediğini ayırt et; bulguyu doğruluğunu bozmadan hikâyeye dönüştür.',
+      learn: ['Makaleyi doğru okumak: kanıt düzeyi ve sınırlılıklar', 'Bulguyu ilgi çekici bir hikâyeye dönüştürmek', 'Abartı, kesinlik dili ve sağlıkta vaat tuzakları'],
+      out: '150 kelimelik bilim hikâyesi' },
+    { n: 4, tarih: '9 Ocak', k: 'c', kisa: 'Görsel ve video', ad: 'Yapay zekâ ile görsel özet ve kısa video', sym: 'phone', wall: '#efe6fb',
+      pr: 'Hikâyeni tek sayfalık bir görsel özete ve altyazılı kısa videoya dönüştür.',
+      learn: ['Hikâyeden görsel plan ve video senaryosu çıkarmak', 'Tek sayfalık görsel özet tasarlamak', 'Altyazılı kısa video kurgulamak ve kaynağı göstermek'],
+      out: 'Görsel özet ve 45 saniyelik kısa video' },
+    { n: 5, tarih: '16 Ocak', k: 'a', kisa: 'Kendi iş kolun', ad: 'Kendi iş kolunu kur: konumlanma ve gelir', sym: 'coin', wall: '#fbf0d2', link: '#is-kollari',
+      pr: 'İlk hafta tanıdığın iş kollarından birini seç ve o yolda nasıl başlayacağını planla.',
+      learn: ['Seçtiğin iş kolunda derinleşmek: ilk iş, ilk müşteri, ilk portföy', 'Konumlanma: hangi konuda, kime, hangi sesle', 'Gelir modelleri ve sponsorlu içerikte şeffaflık'],
+      out: 'Seçtiğin iş kolu için konumlanma ve gelir planı' },
+    { n: 6, tarih: '23 Ocak', k: 'c', kisa: 'Kendi asistanın', ad: 'Kendi yapay zekâ asistanını kur ve final', sym: 'gear', wall: '#e3e8fb',
+      pr: 'Öğrendiğin her şeyi tekrar tekrar kullanabileceğin kişisel bir asistanda topla.',
+      learn: ['Kendi sesinle yazan kalıcı bir asistan kurmak', 'Yapay zekâ metnini kendi sesine çevirmek', 'Yapay zekâyı yayın öncesi “karşı hakem” yapmak'],
+      out: 'Kişisel asistanın ve final sunumun' }
+  ];
+
+
+  var IS = [
+    { ad: 'Bilim yazarlığı', c: '#3c5fd6', kisa: 'Araştırmaları geniş okura yazıyla anlatmak.',
+      alt: ['Dijital yayınlar ve bültenler için açıklayıcı yazılar', 'Kurumlar ve markalar için bilim içerikleri', 'Kendi e-bültenin ya da blogun', 'Popüler bilim kitapları'] },
+    { ad: 'Sosyal medya, video ve podcast', c: '#d4246d', kisa: 'Bilimi kısa video, görsel ve sesle anlatmak.',
+      alt: ['Instagram, TikTok ve YouTube içerikleri', 'Podcast ve canlı yayınlar', 'Kurumlar için içerik üretimi', 'Marka iş birlikleri'] },
+    { ad: 'Kurumsal ve proje iletişimi', c: '#008b9c', kisa: 'Üniversitelerin, enstitülerin ve araştırma projelerinin sesi olmak.',
+      alt: ['Üniversite ve araştırma enstitüsü iletişim ofisleri', 'Ulusal ve uluslararası projelerde yaygınlaştırma ve iletişim çalışmaları', 'Basın bülteni ve araştırma haberleri', 'Kurumların sosyal medya ve web içerikleri'] },
+    { ad: 'Sağlık ve tıbbi iletişim', c: '#00875a', kisa: 'Sağlık bilgisini hastaya, danışana ve meslektaşa doğru aktarmak.',
+      alt: ['Hasta ve danışan bilgilendirme materyalleri', 'Hastane ve klinik içerikleri', 'Sağlık şirketleri için tıbbi yazarlık', 'Sağlık okuryazarlığı kampanyaları'] },
+    { ad: 'Eğitim, etkinlik ve sahne', c: '#e57700', kisa: 'Bilimi yüz yüze ve canlı anlatmak.',
+      alt: ['Atölye ve eğitimler', 'Bilim festivalleri, bilim merkezleri ve müzeler', 'Okul ve kurum söyleşileri', 'Konferans konuşmaları'] },
+    { ad: 'Serbest üretim ve danışmanlık', c: '#6a3fb5', kisa: 'Araştırmacılara ve kurumlara iletişim hizmeti vermek.',
+      alt: ['Araştırmacılar için popüler özet ve görsel özet', 'Bilimsel illüstrasyon ve sunum tasarımı', 'Editörlük ve bilimsel çeviri', 'İletişim danışmanlığı'] },
+    { ad: 'Girişim ve yatırımcı iletişimi', c: '#8a5a2b', kisa: 'Bilimi yatırımcıya, sektöre ve iş dünyasına anlatmak.',
+      alt: ['Bilim temelli girişimlerde yatırım sunumları', 'Kurumsal yatırımcılara araştırma anlatmak', 'Biyoteknoloji şirketleri için iletişim', 'Kozmetik bilimi ve ürün iletişimi'] }
+  ];
+
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function f1(n) { return n.toFixed(1); }
+
+  /* ---------- çıkartma bina ---------- */
+  var CS = Math.cos(Math.PI / 6), SN = 0.5, OL = '#23262d';
+  function P(x, y, z) { return [(x - y) * CS, (x + y) * SN - z]; }
+  function pts(a) { return a.map(function (p) { var q = P(p[0], p[1], p[2]); return f1(q[0]) + ',' + f1(q[1]); }).join(' '); }
+  function shade(hex, amt) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; function m(v, t) { return Math.round(v + (t - v) * Math.abs(amt)); } var t = amt < 0 ? 0 : 255; return 'rgb(' + m(r, amt < 0 ? 29 : 255) + ',' + m(g, amt < 0 ? 36 : 255) + ',' + m(b, amt < 0 ? 51 : 255) + ')'; }
+  function poly(a, fill, sw) { return '<polygon points="' + pts(a) + '" fill="' + fill + '" stroke="' + OL + '" stroke-width="' + (sw || 2.4) + '" stroke-linejoin="round"/>'; }
+  function box(x, y, z, w, d, h, c) {
+    return poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], c) +
+      poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], shade(c, -0.3)) +
+      poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], shade(c, 0.3));
+  }
+  function lolli(x, y, s) { var p = P(x, y, 0); return '<g transform="translate(' + f1(p[0]) + ' ' + f1(p[1]) + ') scale(' + s + ')"><rect x="-3" y="-16" width="6" height="16" rx="2" fill="#8a5a2b" stroke="' + OL + '" stroke-width="2.2"/><circle cx="-8" cy="-24" r="10" fill="#6cc04a" stroke="' + OL + '" stroke-width="2.2"/><circle cx="8" cy="-25" r="10" fill="#6cc04a" stroke="' + OL + '" stroke-width="2.2"/><circle cx="0" cy="-34" r="12" fill="#6cc04a" stroke="' + OL + '" stroke-width="2.2"/><circle cx="-3" cy="-37" r="5" fill="#8fd65d"/></g>'; }
+  function shrub(x, y) { var p = P(x, y, 0); return '<g transform="translate(' + f1(p[0]) + ' ' + f1(p[1]) + ')"><circle cx="-5" cy="-5" r="6" fill="#6cc04a" stroke="' + OL + '" stroke-width="2"/><circle cx="5" cy="-5" r="6" fill="#6cc04a" stroke="' + OL + '" stroke-width="2"/><circle cx="0" cy="-9" r="6" fill="#6cc04a" stroke="' + OL + '" stroke-width="2"/></g>'; }
+  var GL = '#a8dcf3', LIT = '#ffd86b';
+  var SYM = {
+    book: function (c) { return '<path d="M-44 4 L0 14 L44 4 L44 22 L0 32 L-44 22Z" fill="' + c + '" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/><path d="M-40 -18 Q-20 -26 0 -14 L0 20 Q-20 8 -40 16Z" fill="#fff" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/><path d="M40 -18 Q20 -26 0 -14 L0 20 Q20 8 40 16Z" fill="#fff" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/><path d="M-32 -10 Q-18 -14 -6 -6M-32 -1 Q-18 -5 -6 3M8 -6 Q20 -14 32 -10" stroke="#9aa3ae" stroke-width="2.2" fill="none" stroke-linecap="round"/>'; },
+    mag: function (c) { return '<path d="M14 14 L40 40" stroke="' + OL + '" stroke-width="13" stroke-linecap="round"/><path d="M14 14 L40 40" stroke="#b5651d" stroke-width="7" stroke-linecap="round"/><circle cx="-6" cy="-6" r="30" fill="#a8dcf3" stroke="' + OL + '" stroke-width="4"/><path d="M-22 -14 h22 M-22 -4 h30 M-22 6 h16" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="-24" r="9" fill="#ffc400" stroke="' + OL + '" stroke-width="2.4"/><path d="M16 -30 v12 M10 -24 h12" stroke="' + OL + '" stroke-width="2.4" stroke-linecap="round"/>'; },
+    pen: function (c) { return '<g transform="rotate(-8)"><rect x="-34" y="-36" width="50" height="64" rx="4" fill="#fff" stroke="' + OL + '" stroke-width="3"/><path d="M-26 -24h34M-26 -14h34M-26 -4h26M-26 6h30" stroke="#9aa3ae" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(16 -6) rotate(38)"><rect x="-8" y="-44" width="16" height="10" rx="2" fill="#ff8fab" stroke="' + OL + '" stroke-width="2.6"/><rect x="-8" y="-34" width="16" height="52" fill="' + c + '" stroke="' + OL + '" stroke-width="2.6"/><path d="M-8 18 L8 18 L0 36Z" fill="#f6d7a7" stroke="' + OL + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M-3 28 L3 28 L0 36Z" fill="' + OL + '"/></g>'; },
+    phone: function (c) { return '<rect x="-24" y="-40" width="48" height="80" rx="9" fill="#2b2f36" stroke="' + OL + '" stroke-width="3"/><rect x="-19" y="-32" width="38" height="62" rx="3" fill="' + c + '"/><path d="M-7 -12 L11 -1 L-7 10Z" fill="#fff" stroke="' + OL + '" stroke-width="2" stroke-linejoin="round"/><circle cx="34" cy="-30" r="12" fill="#ff5f9c" stroke="' + OL + '" stroke-width="2.6"/><path d="M34 -24 l-5 -5 a3 3 0 0 1 5 -3 a3 3 0 0 1 5 3z" fill="#fff"/><rect x="-50" y="-6" width="20" height="26" rx="3" fill="#fff" stroke="' + OL + '" stroke-width="2.4"/><rect x="-46" y="6" width="5" height="10" fill="#00875a"/><rect x="-39" y="0" width="5" height="16" fill="#ffc400"/>'; },
+    coin: function (c) { var s = ''; for (var i = 0; i < 4; i++) s += '<ellipse cx="-20" cy="' + (26 - i * 9) + '" rx="20" ry="7" fill="#f5b82e" stroke="' + OL + '" stroke-width="2.6"/>'; return s + '<circle cx="18" cy="-10" r="28" fill="#ffc400" stroke="' + OL + '" stroke-width="3.2"/><circle cx="18" cy="-10" r="20" fill="#ffd84d" stroke="#c98a00" stroke-width="2"/><text x="18" y="-1" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="26" fill="' + OL + '">₺</text>'; },
+    gear: function (c) { return '<rect x="-46" y="-34" width="56" height="44" rx="10" fill="#fff" stroke="' + OL + '" stroke-width="3"/><path d="M-34 10 l-4 14 l16 -14" fill="#fff" stroke="' + OL + '" stroke-width="3" stroke-linejoin="round"/><circle cx="-30" cy="-12" r="4" fill="' + c + '"/><circle cx="-18" cy="-12" r="4" fill="' + c + '"/><circle cx="-6" cy="-12" r="4" fill="' + c + '"/><g transform="translate(22 -18)"><circle r="22" fill="none" stroke="' + OL + '" stroke-width="14" stroke-dasharray="7 5"/><circle r="22" fill="none" stroke="#ffc400" stroke-width="9" stroke-dasharray="7 5"/><circle r="16" fill="#ffc400" stroke="' + OL + '" stroke-width="3"/><circle r="6" fill="' + c + '" stroke="' + OL + '" stroke-width="2.4"/></g>'; }
+  };
+  function sticker(w) {
+    var c = w.k === 'a' ? HEXA : HEXC, s = '';
+    s += box(0, 0, 0, 100, 100, 8, '#efe3cc');
+    s += lolli(94, 12, 0.95);
+    s += box(14, 8, 8, 74, 68, 76, w.wall);
+    s += box(11, 5, 84, 80, 74, 8, c);
+    s += poly([[17, 11, 92], [85, 11, 92], [85, 73, 92], [17, 73, 92]], '#9aa1ab');
+    var y = 76;
+    s += poly([[18, y, 8], [30, y, 8], [30, y, 44], [18, y, 44]], '#b5651d', 2);
+    s += poly([[36, y, 16], [82, y, 16], [82, y, 44], [36, y, 44]], GL, 2);
+    for (var k = 0; k < 6; k++) { var x0 = 34 + k * 8.3; s += poly([[x0, y, 54], [x0 + 8.3, y, 54], [x0 + 8.3, y + 12, 46], [x0, y + 12, 46]], k % 2 ? '#ffffff' : c, 2); }
+    s += poly([[22, y, 62], [40, y, 62], [40, y, 78], [22, y, 78]], LIT, 2);
+    s += poly([[50, y, 62], [68, y, 62], [68, y, 78], [50, y, 78]], GL, 2);
+    var xw = 88;
+    s += poly([[xw, 16, 26], [xw, 34, 26], [xw, 34, 46], [xw, 16, 46]], GL, 2);
+    s += poly([[xw, 46, 26], [xw, 64, 26], [xw, 64, 46], [xw, 46, 46]], LIT, 2);
+    s += poly([[xw, 16, 58], [xw, 34, 58], [xw, 34, 76], [xw, 16, 76]], LIT, 2);
+    s += poly([[xw, 46, 58], [xw, 64, 58], [xw, 64, 76], [xw, 46, 76]], GL, 2);
+    s += box(14, 82, 8, 26, 9, 6, '#c8874a');
+    s += shrub(20, 88) + shrub(32, 88);
+    s += lolli(6, 94, 0.85);
+    var t = P(50, 40, 92);
+    s += '<g transform="translate(' + f1(t[0]) + ' ' + f1(t[1] - 50) + ') scale(.95)">' + SYM[w.sym](c) + '</g>';
+    return s;
+  }
+  function stickerSvg(w) {
+    return '<svg viewBox="-100 -160 200 270" aria-hidden="true"><ellipse cx="0" cy="98" rx="84" ry="14" fill="#000" opacity=".08"/>' + sticker(w) + '</svg>';
+  }
+
+  /* ---------- harita ---------- */
+  function buildMap() {
+    var y = 330, xs = [], s = '';
+    for (var i = 0; i < 6; i++) xs.push(200 + i * 240);
+    s += '<defs><pattern id="tiles" width="80" height="46.19" patternUnits="userSpaceOnUse"><path class="mtile" d="M0 23.09 L40 0 L80 23.09 L40 46.19Z"/></pattern></defs>';
+    s += '<rect class="mbg" x="0" y="90" width="1600" height="330"/><rect x="0" y="90" width="1600" height="330" fill="url(#tiles)"/>';
+    var p50 = P(50, 50, 0), sc = 0.78;
+    WEEKS.forEach(function (w, i) {
+      s += '<g class="bld" data-n="' + w.n + '" role="button" tabindex="-1" aria-label="Hafta ' + w.n + '"><g class="lift"><g transform="translate(' + f1(xs[i] - p50[0] * sc) + ' ' + f1(y - 68 - p50[1] * sc) + ') scale(' + sc + ')">' + sticker(w) + '</g></g></g>';
+    });
+    s += '<path class="case" d="M90 ' + y + ' L1510 ' + y + '"/>';
+    var prev = 90;
+    WEEKS.forEach(function (w, i) {
+      s += '<path class="seg" d="M' + prev + ' ' + y + ' L' + xs[i] + ' ' + y + '" style="stroke:' + (w.k === 'a' ? A : C) + '"/>';
+      prev = xs[i];
+    });
+    s += '<path class="seg" d="M' + prev + ' ' + y + ' L1510 ' + y + '" style="stroke:var(--y)"/>';
+    s += '<rect class="term" x="80" y="' + (y - 20) + '" width="10" height="40" rx="4"/><rect class="term" x="1510" y="' + (y - 20) + '" width="10" height="40" rx="4"/>';
+    s += '<text class="lw" x="85" y="' + (y - 32) + '" text-anchor="middle">Başlangıç</text><text class="lk" x="1515" y="' + (y - 32) + '" text-anchor="middle" style="fill:var(--ink)">Final</text>';
+    WEEKS.forEach(function (w, i) {
+      var col = w.k === 'a' ? A : C;
+      s += '<g class="stn" data-n="' + w.n + '" role="link" tabindex="0" aria-label="Hafta ' + w.n + ': ' + esc(w.ad) + '">' +
+        '<circle class="r" cx="' + xs[i] + '" cy="' + y + '" r="22" style="stroke:' + col + '"/>' +
+        '<text class="n" x="' + xs[i] + '" y="' + (y + 1) + '" text-anchor="middle" dominant-baseline="central">' + w.n + '</text>' +
+        '<text class="lt" x="' + xs[i] + '" y="' + (y + 50) + '" text-anchor="middle">' + esc(w.kisa) + '</text>' +
+        '<text class="lk" x="' + xs[i] + '" y="' + (y + 72) + '" text-anchor="middle" style="fill:' + col + '">' + (w.k === 'a' ? 'Ayça' : 'Ceyhun') + '</text></g>';
+    });
+    var svg = document.getElementById('map');
+    svg.innerHTML = s;
+    svg.querySelectorAll('.stn, .bld').forEach(function (g) {
+      function go() { var el = document.getElementById('hafta-' + g.dataset.n); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
+
+  /* ---------- program ---------- */
+  function buildWeeks() {
+    document.getElementById('weeks').innerHTML = WEEKS.map(function (w) {
+      var who = w.k === 'a' ? 'Ayça · Bilim iletişimi' : 'Ceyhun · Yapay zekâ';
+      return '<li class="wk ' + w.k + '" id="hafta-' + w.n + '"><div class="wk-art"><span class="wk-no">Hafta ' + w.n + ' · ' + w.tarih + '</span>' + stickerSvg(w) + '</div>' +
+        '<div class="wk-body"><span class="who"><span class="dot"></span>' + who + '</span><h3>' + esc(w.ad) + '</h3><p class="pr">' + esc(w.pr) + '</p>' +
+        '<div class="wk-grid"><div><span class="lbl">Bu derste öğreneceklerin</span><ul class="learn">' + w.learn.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>' +
+        '<div><div class="out"><span class="lbl">Hafta sonunda elinde</span><p>' + esc(w.out) + '</p></div>' + (w.link ? '<a class="golink" href="' + w.link + '">7 iş kolunu incele</a>' : '') + '</div></div></div></li>';
+    }).join('');
+    document.getElementById('port').innerHTML = WEEKS.map(function (w) {
+      return '<div class="pf"><span class="n" style="background:' + (w.k === 'a' ? A : C) + '">' + w.n + '</span><div><h3>' + esc(w.out) + '</h3><p>' + esc(w.kisa) + ' · ' + (w.k === 'a' ? 'Ayça' : 'Ceyhun') + '</p></div></div>';
+    }).join('');
+  }
+
+
+  function buildIs() {
+    document.getElementById('islist').innerHTML = IS.map(function (x, i) {
+      return '<details class="is" style="--ic:' + x.c + '"><summary><span class="is-n">' + (i + 1) + '</span><span class="is-t"><b>' + esc(x.ad) + '</b><small>' + esc(x.kisa) + '</small></span></summary>' +
+        '<div class="is-body"><ul class="learn">' + x.alt.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div></details>';
+    }).join('');
+  }
+
+
+  function buildOffer() {
+    document.getElementById('pp').innerHTML = PP.map(function (x) {
+      return '<li' + (x[3] ? ' class="hl"' : '') + '><p class="pp-q">“' + esc(x[0]) + '”</p><span class="pp-arrow" aria-hidden="true"></span><div class="pp-a"><p>' + esc(x[1]) + '</p><span>Hafta ' + esc(x[2]) + '</span></div></li>';
+    }).join('');
+    document.getElementById('stack').innerHTML = STACK.map(function (x) {
+      return '<div class="st' + (x.b ? ' bonus' : '') + '"><span class="ck" aria-hidden="true"></span><div><h3>' + esc(x.t) + (x.b ? ' <em>Bonus</em>' : '') + '</h3><p>' + esc(x.d) + '</p></div></div>';
+    }).join('');
+    if (TEKLIF.garanti) {
+      var g = document.getElementById('guar');
+      g.hidden = false;
+      g.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L40 10 V22 C40 33 33 41 24 44 C15 41 8 33 8 22 V10 Z" fill="#ffc400" stroke="#23262d" stroke-width="3" stroke-linejoin="round"/><path d="M16 24 l6 6 l11 -12" fill="none" stroke="#23262d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Garanti</h3><p>' + esc(TEKLIF.garanti) + '</p></div>';
+    }
+  }
+
+  function buildJoin() {
+    var el = document.getElementById('join-act');
+    var info = '';
+    if (TEKLIF.fiyat) info += '<p class="price">' + (TEKLIF.eskiFiyat ? '<s>' + esc(TEKLIF.eskiFiyat) + '</s> ' : '') + esc(TEKLIF.fiyat) + '</p>';
+    if (TEKLIF.ogrenciFiyat) info += '<p class="stu">Öğrenciye <b>' + esc(TEKLIF.ogrenciFiyat) + '</b> · öğrenci e-postasıyla kayıt</p>';
+    var meta = [];
+    if (TEKLIF.kontenjan) meta.push('Kontenjan: ' + esc(TEKLIF.kontenjan) + ' kişi');
+    if (TEKLIF.sonTarih) meta.push('Son kayıt: ' + esc(TEKLIF.sonTarih));
+    if (meta.length) info += '<p class="scarce">' + meta.join(' · ') + '</p>';
+    if (KAYIT_URL) info += '<a class="cta" href="' + KAYIT_URL + '" target="_blank" rel="noopener">Yerini ayırt</a>';
+    else info += '<span class="soon">Ön kayıt bağlantısı çok yakında</span>';
+    el.innerHTML = info;
+  }
+
+  buildMap(); buildWeeks(); buildIs(); buildOffer(); buildJoin();
+})();
+</script>
+</body>
+</html>
